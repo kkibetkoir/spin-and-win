@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <link rel="shortcut icon" href="login.jpg" type="image/png">
-    <link rel="apple-touch-icon" href="login.jpg">
+    <link rel="shortcut icon" href="logo.jpg" type="image/png">
+    <link rel="apple-touch-icon" href="logo.jpg">
     <title>Activate Account | Spin & Earn To Mpesa</title>
     <style>
         body {
@@ -79,57 +79,47 @@
 <body>
     <div class="container">
         <h2>Hello <%= user ? user.firstName : 'there' %></h2>
-        <h1>Deposit Funds To Activate Account</h1>
-        <form id="form" class="form" action="/mpesa" method="post">
-            <label for="phoneNumber">Your Phone Number:</label>
-            <input type="tel" id="phoneNumber" 
-                placeholder="Phone number(e.g +254712345678 or 0712345678)" 
-                required  
-                title="Please enter a valid mobile number" 
-                name="number" 
-                pattern="^(?:\+254|0)(7|1)\d{8}$"
-                value="<%= user ? user.phone : '' %>"
-            >
-
+        <h1>Pay To Activate Account</h1>
+        <form id="form" class="form" >
+            <label for="email">Email:</label>
+            <input 
+                type="email" 
+                id="email" 
+                placeholder="Enter your email" 
+                required 
+                value="<%= user ? user.email : '' %>"
+                readonly
+            />
             <label for="amount">Amount (KSH):</label>
             <input type="number" name="amount" id="amount" value="189" readonly placeholder="Enter amount" required min="50" placeholder="50">
-            <button type="submit" class="submit">Request Payment</button>
+            <button type="submit" class="submit">Pay Now</button>
         </form>
-        <div id="error" style="color: red;"></div>
-        <% if (result) { %>
-            <div id="<%= result.ResponseCode === "0" ? 'status' : 'error' %>">
-                <%= result.ResponseDescription || result.errorMessage %>
-
-
-                <% if (result.ResponseCode === "0") { %>
-                    <p>Check your number 0<%= result.CheckoutRequestID.slice(-9) %> to complete the transaction.</p>
-                <% } %>
-            </div>
-        <% } %>
-        
+        <div id="error"></div>
+        <div id="status"></div>
     </div>
 	<script>
-		document.getElementById('form').addEventListener('submit', function (event) {
-            const phoneNumber = document.getElementById('phoneNumber').value.trim();
-            const amount = document.getElementById('amount').value.trim();
-            const statusDiv = document.getElementById('status');
+        document.getElementById('form').addEventListener('submit', async function (event) {
+            event.preventDefault();
             const errorMessage = document.getElementById('error');
+            const email = document.getElementById('email').value;
+            const amount = document.getElementById('amount').value;
 
-            const kenyanPhoneRegex = /^(?:\+254|0)(7|1)\d{8}$/;
-            if (!kenyanPhoneRegex.test(phoneNumber)) {
-                event.preventDefault();
-                setTimeout(() => {
-                    errorMessage.textContent = "Invalid phone number format. Please use +2547XXXXXXXX or 07XXXXXXXX.";
-                }, 2000);
+            errorMessage.textContent = "";
 
-                errorMessage.textContent = "";
-                return;
+            const response = await fetch('/paystack/initialize', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, amount }),
+            });
+
+            const result = await response.json();
+
+            if (result.authorization_url) {
+                window.open(result.authorization_url, "_blank")
+            } else {
+                return errorMessage.textContent = "Error initializing payment";
             }
-
-            setTimeout(() => {
-                alert(`Payment request sent to ${phoneNumber}. Please check your phone to complete the payment.`)
-            }, 2000);
-		});
+        });
 	</script>
 </body>
 </html>

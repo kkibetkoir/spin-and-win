@@ -6,18 +6,18 @@ router.put("/", async (req, res) => {
   try {
     // Ensure only the balance field is updated
     const updatedUser = await User.findByIdAndUpdate(
-      req.app.locals.user._id,  // Use the user ID from the app locals
+      req.session.user._id,  // Use the user ID from the app locals
       {
         $set: {
-          balance: req.app.locals.user.balance + req.body.balance // Only update the balance field
+          balance: req.session.user.balance + req.body.balance // Only update the balance field
         },
       },
       { new: true } // Return the updated document
     );
 
-    req.app.locals.user = updatedUser
+    req.session.user = updatedUser
     res.status(200).json(updatedUser);
-    return req.app.locals.user = updatedUser
+    return req.session.user = updatedUser
   } catch (err) {
     return;
   }
