@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="theme-color" content="#0d0d12">
+    <link rel="shortcut icon" href="/logo.jpg" type="image/png">
+    <link rel="apple-touch-icon" href="/logo.jpg">
+    <title>Withdraw | Spin Royale</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/modern.css">
+    <link rel="stylesheet" href="/css/roulette.css">
+    <style>
+        .withdraw-container {
+            max-width: 420px;
+            padding: var(--space-6);
+        }
+
+        .balance-card {
+            background: var(--gradient-card);
+            border: 1px solid var(--dark-700);
+            border-radius: var(--radius-xl);
+            padding: var(--space-6);
+            margin-bottom: var(--space-6);
+            text-align: center;
+        }
+
+        .balance-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--dark-500);
+        }
+
+        .balance-value {
+            font-family: var(--font-mono);
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-500);
+            margin: var(--space-2) 0;
+        }
+
+        .quick-amounts {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--space-2);
+            margin-top: var(--space-4);
+        }
+
+        .quick-amount {
+            padding: var(--space-2);
+            background: var(--dark-900);
+            border: 1px solid var(--dark-700);
+            border-radius: var(--radius-md);
+            text-align: center;
+            cursor: pointer;
+            font-size: 0.875rem;
+            font-weight: 600;
+            transition: all var(--duration-fast) var(--ease-in-out);
+        }
+
+        .quick-amount:hover {
+            border-color: var(--primary-500);
+        }
+
+        .withdraw-info {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            padding: var(--space-4);
+            background: rgba(245, 158, 11, 0.1);
+            border: 1px solid rgba(245, 158, 11, 0.2);
+            border-radius: var(--radius-lg);
+            margin-bottom: var(--space-6);
+            font-size: 0.875rem;
+            color: var(--warning-500);
+        }
+
+        .min-note {
+            text-align: center;
+            font-size: 0.75rem;
+            color: var(--dark-500);
+            margin-top: var(--space-4);
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <!-- Header -->
+        <header class="game-header">
+            <div class="header-inner">
+                <a href="/" class="logo">
+                    <div class="logo-icon">&#9917;</div>
+                    <span>Spin Royale</span>
+                </a>
+                <div class="user-menu">
+                    <div class="user-balance">
+                        <span>&#128176;</span>
+                        <span class="balance-amount">KES <%= user.balance.toFixed(2) %></span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="game-main">
+            <div class="withdraw-container container">
+                <!-- Balance Card -->
+                <div class="balance-card">
+                    <div class="balance-label">Available Balance</div>
+                    <div class="balance-value">KES <%= user.balance.toFixed(2) %></div>
+                    <div class="quick-amounts">
+                        <div class="quick-amount" onclick="setAmount(100)">KES 100</div>
+                        <div class="quick-amount" onclick="setAmount(500)">KES 500</div>
+                        <div class="quick-amount" onclick="setAmount(1000)">KES 1K</div>
+                        <div class="quick-amount" onclick="setMaxWithdraw()">Max</div>
+                    </div>
+                </div>
+
+                <!-- Withdraw Form -->
+                <div id="withdraw-view">
+                    <div class="card mb-4">
+                        <div class="section-title">
+                            <span>&#128176;</span>
+                            Withdraw Amount
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <div class="input-wrapper d-flex items-center gap-2">
+                                <span style="color: var(--dark-500); min-width: 40px;">KES</span>
+                                <input
+                                    type="number"
+                                    id="withdraw-amount"
+                                    class="form-input"
+                                    placeholder="Enter amount"
+                                    min="100"
+                                    max="<%= user.balance %>"
+                                    value="100"
+                                >
+                            </div>
+                            <p class="text-muted mt-2" style="font-size: 0.8125rem;">Minimum withdrawal: KES 100</p>
+                        </div>
+                    </div>
+
+                    <div class="withdraw-info">
+                        <span style="font-size: 1.25rem;">&#9432;</span>
+                        <span>Withdrawals are processed instantly to your M-Pesa account</span>
+                    </div>
+
+                    <div class="card mb-6">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label class="form-label">M-Pesa Number</label>
+                            <input
+                                type="tel"
+                                id="withdraw-phone"
+                                class="form-input"
+                                placeholder="0712 345 678"
+                                value="<%= user.phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3') %>"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary btn-block btn-lg" onclick="initiateWithdrawal()">
+                        <span id="withdraw-btn-text">Withdraw Funds</span>
+                    </button>
+
+                    <p class="min-note">
+                        Processing fee: None &bull; Funds arrive within 1-2 minutes
+                    </p>
+                </div>
+
+                <!-- Processing View -->
+                <div id="processing-view" style="display: none; text-align: center;">
+                    <div class="spinner spinner-lg" style="margin: var(--space-8) auto;"></div>
+                    <h3 class="mt-4">Processing Withdrawal</h3>
+                    <p class="text-muted mt-2">Please wait while we send your funds...</p>
+                </div>
+
+                <!-- Success View -->
+                <div id="success-view" style="display: none;">
+                    <div class="deposit-header" style="margin-bottom: var(--space-8);">
+                        <div class="deposit-icon" style="background: linear-gradient(135deg, rgba(34, 197, 94, 0.2) 0%, rgba(34, 197, 94, 0.1) 100%); font-size: 3rem;">&#9989;</div>
+                        <h2 style="color: var(--success-500);">Withdrawal Successful!</h2>
+                        <p class="text-muted mt-2">Funds sent to your M-Pesa</p>
+                    </div>
+
+                    <div class="card text-center mb-6">
+                        <div class="balance-label">Amount Sent</div>
+                        <div class="balance-value" style="font-size: 2rem;">KES <span id="success-amount">0</span></div>
+                        <p class="text-muted mt-2" style="font-size: 0.8125rem;">Check your M-Pesa messages</p>
+                    </div>
+
+                    <a href="/" class="btn btn-primary btn-block btn-lg">
+                        Continue Playing
+                    </a>
+                </div>
+
+                <!-- Failed View -->
+                <div id="failed-view" style="display: none;">
+                    <div class="deposit-header" style="margin-bottom: var(--space-8);">
+                        <div class="deposit-icon" style="background: linear-gradient(135deg, rgba(239, 68, 68, 0.2) 0%, rgba(239, 68, 68, 0.1) 100%); font-size: 3rem;">&#10060;</div>
+                        <h2 style="color: var(--error-500);">Withdrawal Failed</h2>
+                        <p class="text-muted mt-2" id="failed-reason">Please try again</p>
+                    </div>
+
+                    <button class="btn btn-primary btn-block btn-lg" onclick="retryWithdrawal()">
+                        Try Again
+                    </button>
+                    <a href="/dashboard" class="btn btn-ghost btn-block mt-3">
+                        Back to Dashboard
+                    </a>
+                </div>
+            </div>
+        </main>
+
+        <!-- Mobile Navigation -->
+        <nav class="mobile-nav">
+            <a href="/" class="nav-item">
+                <span class="nav-icon">&#127922;</span>
+                <span>Play</span>
+            </a>
+            <a href="/deposit" class="nav-item">
+                <span class="nav-icon">&#128179;</span>
+                <span>Deposit</span>
+            </a>
+            <a href="/withdraw" class="nav-item active">
+                <span class="nav-icon">&#128176;</span>
+                <span>Withdraw</span>
+            </a>
+            <a href="/dashboard" class="nav-item">
+                <span class="nav-icon">&#128100;</span>
+                <span>Account</span>
+            </a>
+        </nav>
+    </div>
+
+    <script>
+        const currentBalance = <%= user.balance %>;
+
+        function setAmount(amount) {
+            const input = document.getElementById('withdraw-amount');
+            if (amount <= currentBalance) {
+                input.value = amount;
+            }
+        }
+
+        function setMaxWithdraw() {
+            document.getElementById('withdraw-amount').value = Math.floor(currentBalance);
+        }
+
+        function showView(viewId) {
+            ['withdraw-view', 'processing-view', 'success-view', 'failed-view'].forEach(id => {
+                document.getElementById(id).style.display = id === viewId ? 'block' : 'none';
+            });
+        }
+
+        async function initiateWithdrawal() {
+            const amount = parseInt(document.getElementById('withdraw-amount').value);
+            let phone = document.getElementById('withdraw-phone').value.replace(/\s/g, '');
+
+            if (!amount || amount < 100) {
+                alert('Minimum withdrawal amount is KES 100');
+                return;
+            }
+
+            if (amount > currentBalance) {
+                alert('Insufficient balance');
+                return;
+            }
+
+            if (phone.length !== 10 || !phone.startsWith('0')) {
+                alert('Please enter a valid phone number');
+                return;
+            }
+
+            phone = '254' + phone.substring(1);
+
+            showView('processing-view');
+
+            try {
+                const response = await fetch('/api/withdraw', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ amount, phone })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    showView('success-view');
+                    document.getElementById('success-amount').textContent = amount;
+                } else {
+                    throw new Error(data.message || 'Withdrawal failed');
+                }
+            } catch (err) {
+                showView('failed-view');
+                document.getElementById('failed-reason').textContent = err.message;
+            }
+        }
+
+        function retryWithdrawal() {
+            showView('withdraw-view');
+        }
+    </script>
+</body>
+</html>

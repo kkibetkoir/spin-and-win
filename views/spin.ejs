@@ -1,257 +1,458 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <link rel="shortcut icon" href="logo.jpg" type="image/png">
-  <link rel="apple-touch-icon" href="logo.jpg">
-  <title>Spin & Earn To Mpesa</title>
-  <style>
-    :root {
-      --darkYellow: #e1a70a; /*#007bff*/
-      --lightYellow: #f5ba1a;
-      --white: #fff;
-    }
-    body {
-      width: 100%;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      background: #f0f0f0;
-      font-family: Arial, sans-serif;
-    }
-
-    h3{
-      margin: 5px 5px;
-      text-align: start;
-      width: 100%;
-    }
-
-    .roullette {
-      max-width: 400px;
-      padding: 10px;
-      width: 100%;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .data-container {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 5px;
-    }
-
-    .holder {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      gap: 15px;
-      border: 1px solid black;
-      border-radius: 10px;
-      padding: 5px;
-    }
-
-    .data {
-      display: flex;
-      font-size: 16px;
-      padding: 3px 5px;
-      text-align: center;
-      align-items: center;
-      justify-content: center;
-      border-radius: 20px;
-    }
-    .click {
-      color: var(--white);
-      cursor: pointer;
-      background: var(--lightYellow);
-    }
-
-    .data.click:focus, .data.click:hover{
-      background: var(--darkYellow);
-    }
-
-    .wheel-container {
-      position: relative;
-      width: 280px;
-      height: 280px;
-      margin: 5px auto;
-
-      width: 100%;
-      max-width: 250px;
-      height: auto;
-    }
-    .wheel {
-      width: 100%;
-      height: 100%;
-      width: 240px;
-      height: 240px;
-      border-radius: 50%;
-      border: 5px solid #333;
-      background: conic-gradient(
-        #f00 0deg 40deg,
-        #0f0 40deg 80deg,
-        #00f 80deg 120deg,
-        rgb(166, 166, 6) 120deg 160deg,
-        #f0f 160deg 200deg,
-        rgb(2, 197, 197) 200deg 240deg,
-        #800080 240deg 280deg,
-        #ff4500 280deg 320deg,
-        #2e8b57 320deg 360deg
-      );
-      transition: transform 5s cubic-bezier(0.25, 0.1, 0.25, 1);
-    }
-
-    .segment-text {
-      position: absolute;
-      width: 50px;
-      text-align: center;
-      transform-origin: center;
-      transform: translate(50%, 50%);
-      font-size: 14px;
-      color: var(--white);
-      font-weight: bold;
-      top: 45%;
-      left: 40%;
-    }
-
-    .segment-text:nth-child(1) { transform: rotate(12.5deg) translate(90px); }
-    .segment-text:nth-child(2) { transform: rotate(47.5deg) translate(90px); }
-    .segment-text:nth-child(3) { transform: rotate(88.5deg) translate(90px); }
-    .segment-text:nth-child(4) { transform: rotate(125.5deg) translate(90px); }
-    .segment-text:nth-child(5) { transform: rotate(165.5deg) translate(90px); }
-    .segment-text:nth-child(6) { transform: rotate(210.5deg) translate(90px); }
-    .segment-text:nth-child(7) { transform: rotate(252.5deg) translate(90px); }
-    .segment-text:nth-child(8) { transform: rotate(292.5deg) translate(90px); }
-    .segment-text:nth-child(9) { transform: rotate(332.5deg) translate(90px); }
-
-    .pointer {
-      position: absolute;
-      top: 0%;
-      left: 50%;
-      width: 20px;
-      height: 20px;
-      background: black;
-      transform: translate(-50%, -150%) rotate(180deg);
-      z-index: 5;
-      clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
-    }
-    .spin {
-        
-      margin-top: 20px;
-      padding: 10px 20px;
-      font-size: 16px;
-      cursor: pointer;
-      background: var(--darkYellow);
-      color: var(--white);
-      border: none;
-      border-radius: 5px;
-
-      display: flex;
-      font-size: 20px;
-      width: 140px;
-      padding: 5px 0;
-      text-align: center;
-      align-items: center;
-      justify-content: center;
-      border-radius: 20px;
-      cursor: pointer;
-    }
-
-    .spin:focus, .spin:hover{
-      background: var(--lightYellow);
-    }
-    .spin:disabled {
-      background: #ccc;
-      cursor: not-allowed;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="theme-color" content="#0d0d12">
+    <link rel="shortcut icon" href="/logo.jpg" type="image/png">
+    <link rel="apple-touch-icon" href="/logo.jpg">
+    <title>Spin Royale - Win Big</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/modern.css">
+    <link rel="stylesheet" href="/css/roulette.css">
 </head>
 <body>
-  <div class="roullette">
-    <h3>Hi <%= user.firstName %></h3>
-    <div class="data-container">
-      <div class="holder">
-        <div class="data" id="gems">💎: 0</div>
-        <div class="data click" onclick="handleNavigate('/dashboard')">ACCOUNT</div>
-      </div>
-      <div class="holder">
-        <div class="data" id="balance">💰: KSH <%= user.balance %></div>
-        <div class="data click" onclick="handleNavigate('/deposit')">WITHDRAW</div>
-      </div>
+    <div class="game-container">
+        <!-- Header -->
+        <header class="game-header">
+            <div class="header-inner">
+                <div class="logo">
+                    <div class="logo-icon">&#9917;</div>
+                    <span>Spin Royale</span>
+                </div>
+                <div class="user-menu">
+                    <div class="user-balance" onclick="openPaymentModal()">
+                        <span>&#128176;</span>
+                        <span class="balance-amount" id="header-balance">KES <%= user.balance.toFixed(2) %></span>
+                    </div>
+                    <a href="/dashboard" class="user-avatar"><%= user.firstName.charAt(0).toUpperCase() %></a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Game Area -->
+        <main class="game-main">
+            <!-- Welcome -->
+            <div class="text-center mb-4" style="width: 100%; max-width: 400px;">
+                <p style="color: var(--dark-400); margin-bottom: var(--space-1);">Welcome back,</p>
+                <h2 style="font-size: 1.25rem;"><%= user.firstName %> <%= user.lastName || '' %></h2>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-row">
+                <div class="stat-card">
+                    <div class="stat-label">Balance</div>
+                    <div class="stat-value"><span class="stat-icon">&#128176;</span><span id="stat-balance"><%= user.balance.toFixed(2) %></span></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Total Wins</div>
+                    <div class="stat-value"><span class="stat-icon">&#127942;</span><span id="stat-wins">0</span></div>
+                </div>
+            </div>
+
+            <!-- Roulette Wheel -->
+            <div class="wheel-wrapper" id="wheel-wrapper">
+                <div class="wheel-glow"></div>
+                <div class="wheel-outer"></div>
+                <div class="wheel-border"></div>
+
+                <!-- Pointer -->
+                <div class="wheel-pointer">
+                    <svg viewBox="0 0 30 40">
+                        <polygon points="15,40 0,10 30,10" class="wheel-pointer-inner"/>
+                        <polygon points="15,38 2,12 28,12" fill="#000" opacity="0.3"/>
+                    </svg>
+                </div>
+
+                <div class="wheel" id="wheel">
+                    <div class="wheel-segment segment-0"><span class="wheel-segment-text">x2.5</span></div>
+                    <div class="wheel-segment segment-1"><span class="wheel-segment-text">x1.5</span></div>
+                    <div class="wheel-segment segment-2"><span class="wheel-segment-text">x0.25</span></div>
+                    <div class="wheel-segment segment-3"><span class="wheel-segment-text">x5.5</span></div>
+                    <div class="wheel-segment segment-4"><span class="wheel-segment-text">x0.75</span></div>
+                    <div class="wheel-segment segment-5"><span class="wheel-segment-text">x1</span></div>
+                    <div class="wheel-segment segment-6"><span class="wheel-segment-text">x2</span></div>
+                    <div class="wheel-segment segment-7"><span class="wheel-segment-text">x3.5</span></div>
+                    <div class="wheel-segment segment-8"><span class="wheel-segment-text">x0.5</span></div>
+                </div>
+
+                <div class="wheel-center">
+                    <div class="wheel-center-text">SPIN<br>TO WIN</div>
+                </div>
+            </div>
+
+            <!-- Bet Controls -->
+            <div class="bet-controls">
+                <button class="bet-btn" id="bet-decrease" onclick="adjustBet(-10)">-</button>
+                <div class="bet-display">
+                    <div class="bet-label">Bet Amount</div>
+                    <div class="bet-value" id="bet-value">KES 10</div>
+                </div>
+                <button class="bet-btn" id="bet-increase" onclick="adjustBet(10)">+</button>
+            </div>
+
+            <!-- Spin Button -->
+            <div class="spin-section">
+                <button class="spin-btn" id="spin-btn" onclick="startSpin()">
+                    SPIN
+                </button>
+            </div>
+
+            <!-- Activation Notice -->
+            <% if (!user.isActivated) { %>
+            <div class="alert alert-warning mt-6" style="max-width: 400px;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                    <line x1="12" y1="9" x2="12" y2="13"/>
+                    <line x1="12" y1="17" x2="12.01" y2="17"/>
+                </svg>
+                <span>Activate your account with a deposit to unlock higher multipliers!</span>
+            </div>
+            <% } %>
+        </main>
+
+        <!-- Mobile Navigation -->
+        <nav class="mobile-nav">
+            <a href="/" class="nav-item active">
+                <span class="nav-icon">&#127922;</span>
+                <span>Play</span>
+            </a>
+            <a href="/deposit" class="nav-item">
+                <span class="nav-icon">&#128179;</span>
+                <span>Deposit</span>
+            </a>
+            <a href="/withdraw" class="nav-item">
+                <span class="nav-icon">&#128176;</span>
+                <span>Withdraw</span>
+            </a>
+            <a href="/dashboard" class="nav-item">
+                <span class="nav-icon">&#128100;</span>
+                <span>Account</span>
+            </a>
+        </nav>
     </div>
-    <div class="wheel-container">
-      <div class="pointer"></div>
-      <div class="wheel">
-      <!-- Text for each segment -->
-      <div class="segment-text">x2.5</div>
-      <div class="segment-text">x1.5</div>
-      <div class="segment-text">x0.25</div>
-      <div class="segment-text">x5.5</div>
-      <div class="segment-text">x0.75</div>
-      <div class="segment-text">x1</div>
-      <div class="segment-text">x2</div>
-      <div class="segment-text">x3.5</div>
-      <div class="segment-text">x0.5</div>
-      </div>
 
+    <!-- Result Modal -->
+    <div class="result-modal" id="result-modal">
+        <div class="result-content">
+            <div class="result-icon" id="result-icon">&#127942;</div>
+            <div class="result-multiplier" id="result-multiplier">x2.5</div>
+            <p class="result-amount">You won <span id="result-amount">KES 25</span></p>
+            <button class="btn btn-primary result-close" onclick="closeResultModal()">Continue</button>
+        </div>
     </div>
-    <button class="spin">SPIN</button>
-  </div>
 
-  <script>
-    const spinButton = document.querySelector('.spin');
-    const wheel = document.querySelector('.wheel');
-    const balanceDiv = document.querySelector('#balance');
-    let balance = 0;
-    let gems = 0;
+    <!-- Payment Modal -->
+    <div class="payment-modal" id="payment-modal">
+        <div class="payment-content">
+            <div class="payment-header">
+                <h3 class="payment-title">Add Funds</h3>
+                <button class="payment-close" onclick="closePaymentModal()">&times;</button>
+            </div>
 
-    const segments = [
-      'x1.5', 'x2.5', 'x0.25', 'x5.5', 
-      'x0.75', 'x1', 'x2', 'x3.5', 'x0.5'
-    ];
-    let isSpinning = false;
+            <div id="payment-form">
+                <div class="payment-amount">
+                    <div class="payment-amount-label">Amount to Deposit</div>
+                    <div class="payment-amount-value">KES 189</div>
+                </div>
 
-    spinButton.addEventListener('click', () => {
-  if (isSpinning) return;
+                <div class="payment-methods">
+                    <div class="payment-method selected" onclick="selectPaymentMethod(this)">
+                        <div class="payment-method-icon">&#128241;</div>
+                        <div class="payment-method-info">
+                            <div class="payment-method-name">M-Pesa</div>
+                            <div class="payment-method-desc">Pay with mobile money</div>
+                        </div>
+                    </div>
+                </div>
 
-  isSpinning = true;
-  const prizeIndex = Math.floor(Math.random() * segments.length);
-  //const spinDegree = 3600 + prizeIndex * (360 / segments.length);
-  const spinDegree = 3600 + prizeIndex * 3 * (360 / segments.length);
+                <div class="form-group mt-4">
+                    <label class="form-label" for="payment-phone">Phone Number</label>
+                    <input type="tel" id="payment-phone" class="form-input" placeholder="0712 345 678" value="<%= user.phone %>" required>
+                </div>
 
-  wheel.style.transform = `rotate(${spinDegree}deg)`; // Spin
-  spinButton.disabled = true;
+                <button class="btn btn-primary btn-block btn-lg mt-4" onclick="initiatePayment()">
+                    <span id="payment-btn-text">Deposit Now</span>
+                </button>
+            </div>
 
-  setTimeout(() => {
-    const prize = parseFloat(segments[prizeIndex].replace('x', '')); // Extract prize
-    balance += prize * 10; // Update balance
-    isSpinning = false;
-    spinButton.disabled = false;
+            <!-- Processing State -->
+            <div id="payment-processing" class="payment-processing" style="display: none;">
+                <div class="spinner spinner-lg processing-spinner"></div>
+                <p class="loading-text">Processing payment...</p>
+                <p class="text-muted mt-2" style="font-size: 0.875rem;">Check your phone for the M-Pesa prompt</p>
+            </div>
+        </div>
+    </div>
 
-    // Update balance on server
-    fetch("/users", {
-      method: "PUT",
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ balance })
-    })
-    .then(response => response.json())
-    .then(data => {
-      balanceDiv.textContent = `💰: KSH ${data.balance}`;
-      balance = 0; // Reset after server update
-    })
-    .catch(error => console.error('Error:', error));
-  }, 5000); // Wait for spin to complete (5s)
-});
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="loading-content">
+            <div class="spinner spinner-lg"></div>
+            <p class="loading-text">Loading...</p>
+        </div>
+    </div>
 
-    const handleNavigate  = (url) => {
-      window.location.pathname = url
-    }
-  </script>
+    <script>
+        // Game configuration
+        const segments = [
+            { multiplier: 2.5, color: '#dc2626' },
+            { multiplier: 1.5, color: '#16a34a' },
+            { multiplier: 0.25, color: '#2563eb' },
+            { multiplier: 5.5, color: '#7c3aed' },
+            { multiplier: 0.75, color: '#ca8a04' },
+            { multiplier: 1, color: '#dc2626' },
+            { multiplier: 2, color: '#16a34a' },
+            { multiplier: 3.5, color: '#2563eb' },
+            { multiplier: 0.5, color: '#7c3aed' }
+        ];
+
+        let currentBalance = <%= user.balance || 0 %>;
+        let currentBet = 10;
+        let isSpinning = false;
+        let totalWins = 0;
+
+        const minBet = 10;
+        const maxBet = Math.min(currentBalance, 1000) || 1000;
+
+        // Update displays
+        function updateBalanceDisplay() {
+            const formatted = currentBalance.toFixed(2);
+            document.getElementById('header-balance').textContent = 'KES ' + formatted;
+            document.getElementById('stat-balance').textContent = formatted;
+            document.getElementById('stat-wins').textContent = totalWins;
+        }
+
+        // Adjust bet amount
+        function adjustBet(amount) {
+            const newBet = currentBet + amount;
+            if (newBet >= minBet && newBet <= maxBet) {
+                currentBet = newBet;
+                document.getElementById('bet-value').textContent = 'KES ' + currentBet;
+            }
+        }
+
+        // Start spin
+        async function startSpin() {
+            if (isSpinning) return;
+
+            // Check balance
+            if (currentBet > currentBalance) {
+                openPaymentModal();
+                return;
+            }
+
+            isSpinning = true;
+            const spinBtn = document.getElementById('spin-btn');
+            const wheelWrapper = document.getElementById('wheel-wrapper');
+            const wheel = document.getElementById('wheel');
+
+            spinBtn.disabled = true;
+            spinBtn.textContent = 'SPINNING...';
+            spinBtn.classList.add('spinning');
+            wheelWrapper.classList.add('spinning');
+
+            // Random segment
+            const prizeIndex = Math.floor(Math.random() * segments.length);
+            const segment = segments[prizeIndex];
+
+            // Calculate rotation (multiple full spins + landing position)
+            const segmentAngle = 360 / segments.length;
+            const targetAngle = (prizeIndex * segmentAngle) + (segmentAngle / 2);
+            const totalRotation = 3600 + (360 - targetAngle) + 180; // 10 full spins + land on segment
+
+            // Apply rotation
+            wheel.style.transform = `rotate(${totalRotation}deg)`;
+
+            // Wait for spin to complete
+            setTimeout(async () => {
+                const winAmount = currentBet * segment.multiplier;
+                const isWin = winAmount > currentBet;
+
+                // Deduct bet and add winnings
+                currentBalance = currentBalance - currentBet + winAmount;
+                totalWins++;
+
+                // Update server
+                try {
+                    const response = await fetch('/api/game/play', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            betAmount: currentBet,
+                            winAmount: winAmount,
+                            multiplier: segment.multiplier,
+                            segmentIndex: prizeIndex
+                        })
+                    });
+
+                    if (response.ok) {
+                        updateBalanceDisplay();
+
+                        // Show result
+                        showResult(segment.multiplier, winAmount, isWin);
+
+                        // Celebrate win
+                        if (isWin && winAmount > currentBet * 2) {
+                            createCoinAnimation();
+                        }
+                    }
+                } catch (err) {
+                    console.error('Error updating game:', err);
+                }
+
+                // Reset
+                isSpinning = false;
+                spinBtn.disabled = false;
+                spinBtn.textContent = 'SPIN';
+                spinBtn.classList.remove('spinning');
+                wheelWrapper.classList.remove('spinning');
+            }, 5000);
+        }
+
+        // Show result modal
+        function showResult(multiplier, amount, isWin) {
+            const modal = document.getElementById('result-modal');
+            const icon = document.getElementById('result-icon');
+            const multiplierEl = document.getElementById('result-multiplier');
+            const amountEl = document.getElementById('result-amount');
+
+            icon.className = 'result-icon ' + (isWin ? 'win' : 'lose');
+            icon.innerHTML = isWin ? '&#127942;' : '&#128148;';
+            multiplierEl.className = 'result-multiplier ' + (isWin ? 'win' : 'lose');
+            multiplierEl.textContent = 'x' + multiplier;
+            amountEl.textContent = 'KES ' + amount.toFixed(2);
+
+            modal.classList.add('active');
+        }
+
+        function closeResultModal() {
+            document.getElementById('result-modal').classList.remove('active');
+        }
+
+        // Payment functions
+        function openPaymentModal() {
+            document.getElementById('payment-modal').classList.add('active');
+        }
+
+        function closePaymentModal() {
+            document.getElementById('payment-modal').classList.remove('active');
+            document.getElementById('payment-form').style.display = 'block';
+            document.getElementById('payment-processing').style.display = 'none';
+        }
+
+        function selectPaymentMethod(el) {
+            document.querySelectorAll('.payment-method').forEach(m => m.classList.remove('selected'));
+            el.classList.add('selected');
+        }
+
+        async function initiatePayment() {
+            const phone = document.getElementById('payment-phone').value.replace(/\s/g, '');
+
+            if (phone.length !== 10) {
+                alert('Please enter a valid phone number');
+                return;
+            }
+
+            // Show processing
+            document.getElementById('payment-form').style.display = 'none';
+            document.getElementById('payment-processing').style.display = 'block';
+
+            try {
+                const response = await fetch('/api/payment/initiate', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        phone: phone,
+                        amount: 189,
+                        email: '<%= user.email %>'
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.checkoutId) {
+                    // Poll for status
+                    pollPaymentStatus(data.checkoutId);
+                } else {
+                    throw new Error(data.message || 'Payment failed to initiate');
+                }
+            } catch (err) {
+                document.getElementById('payment-form').style.display = 'block';
+                document.getElementById('payment-processing').style.display = 'none';
+                alert('Error: ' + err.message);
+            }
+        }
+
+        async function pollPaymentStatus(checkoutId) {
+            let attempts = 0;
+            const maxAttempts = 60; // 2 minutes
+
+            const poll = async () => {
+                attempts++;
+                if (attempts > maxAttempts) {
+                    closePaymentModal();
+                    alert('Payment timed out. Please try again.');
+                    return;
+                }
+
+                try {
+                    const response = await fetch('/api/payment/status', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ checkoutId })
+                    });
+
+                    const data = await response.json();
+
+                    if (data.status === 'success') {
+                        currentBalance += 189;
+                        updateBalanceDisplay();
+                        closePaymentModal();
+
+                        // Show success
+                        const modal = document.getElementById('result-modal');
+                        document.getElementById('result-icon').className = 'result-icon win';
+                        document.getElementById('result-icon').innerHTML = '&#128176;';
+                        document.getElementById('result-multiplier').className = 'result-multiplier win';
+                        document.getElementById('result-multiplier').textContent = 'Success!';
+                        document.getElementById('result-amount').textContent = 'KES 189 credited';
+                        modal.classList.add('active');
+                    } else if (data.status === 'failed') {
+                        closePaymentModal();
+                        alert('Payment failed. Please try again.');
+                    } else {
+                        setTimeout(poll, 2000);
+                    }
+                } catch (err) {
+                    setTimeout(poll, 2000);
+                }
+            };
+
+            poll();
+        }
+
+        // Coin animation for big wins
+        function createCoinAnimation() {
+            const emojis = ['&#129689;', '&#128176;', '&#127881;', '&#127884;'];
+            for (let i = 0; i < 10; i++) {
+                setTimeout(() => {
+                    const coin = document.createElement('div');
+                    coin.className = 'coin-animation';
+                    coin.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+                    coin.style.left = Math.random() * 100 + '%';
+                    coin.style.top = '-' + (Math.random() * 100 + 50) + 'px';
+                    document.body.appendChild(coin);
+                    setTimeout(() => coin.remove(), 1000);
+                }, i * 100);
+            }
+        }
+
+        // Init
+        updateBalanceDisplay();
+    </script>
 </body>
 </html>

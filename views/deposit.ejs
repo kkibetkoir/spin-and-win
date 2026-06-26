@@ -2,124 +2,532 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <link rel="shortcut icon" href="logo.jpg" type="image/png">
-    <link rel="apple-touch-icon" href="logo.jpg">
-    <title>Activate Account | Spin & Earn To Mpesa</title>
+    <meta name="theme-color" content="#0d0d12">
+    <link rel="shortcut icon" href="/logo.jpg" type="image/png">
+    <link rel="apple-touch-icon" href="/logo.jpg">
+    <title>Deposit Funds | Spin Royale</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/modern.css">
+    <link rel="stylesheet" href="/css/roulette.css">
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f4;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            margin: 0;
+        .deposit-container {
+            max-width: 420px;
+            padding: var(--space-6);
         }
 
-        .container {
-            background: #fff;
-            padding: 30px;
-            box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
-            border-radius: 12px;
-            width: 350px;
+        .deposit-header {
             text-align: center;
+            margin-bottom: var(--space-8);
         }
 
-        h1 {
-            margin-bottom: 20px;
-            font-size: 22px;
-            color: #333;
-        }
-
-        form {
+        .deposit-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto var(--space-4);
+            background: linear-gradient(135deg, rgba(245, 186, 26, 0.2) 0%, rgba(245, 186, 26, 0.1) 100%);
+            border-radius: var(--radius-full);
             display: flex;
-            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
         }
 
-        label {
-            margin-bottom: 5px;
-            color: #555;
+        .amount-selector {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-3);
+            margin-bottom: var(--space-6);
         }
 
-        input {
-            padding: 10px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            margin-bottom: 10px;
-        }
-
-        button {
-            padding: 12px;
-            border: none;
-            background-color: #f5ba1a;
-            color: white;
+        .amount-option {
+            background: var(--dark-900);
+            border: 2px solid var(--dark-700);
+            border-radius: var(--radius-lg);
+            padding: var(--space-4);
+            text-align: center;
             cursor: pointer;
-            border-radius: 6px;
-            font-size: 16px;
+            transition: all var(--duration-fast) var(--ease-in-out);
         }
 
-        button:hover {
-            background-color: #e1a70a;
+        .amount-option:hover {
+            border-color: var(--dark-500);
         }
 
-        #status {
-            margin-top: 20px;
-            color: #28a745;
+        .amount-option.selected {
+            border-color: var(--primary-500);
+            background: rgba(245, 186, 26, 0.1);
         }
 
-        #error {
-            margin-top: 20px;
-            color: red;
+        .amount-value {
+            font-family: var(--font-mono);
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--primary-500);
         }
 
+        .amount-label {
+            font-size: 0.75rem;
+            color: var(--dark-500);
+            margin-top: var(--space-1);
+        }
+
+        .custom-amount {
+            margin-bottom: var(--space-6);
+        }
+
+        .processing-status {
+            text-align: center;
+            padding: var(--space-8);
+        }
+
+        .processing-steps {
+            margin-top: var(--space-6);
+            text-align: left;
+        }
+
+        .processing-step {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-3);
+            margin-bottom: var(--space-4);
+            opacity: 0.5;
+            transition: opacity var(--duration-normal);
+        }
+
+        .processing-step.active {
+            opacity: 1;
+        }
+
+        .processing-step.completed {
+            opacity: 0.7;
+        }
+
+        .step-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: var(--radius-full);
+            background: var(--dark-700);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            flex-shrink: 0;
+        }
+
+        .processing-step.completed .step-icon {
+            background: var(--success-500);
+        }
+
+        .processing-step.active .step-icon {
+            background: var(--primary-500);
+        }
+
+        .step-text {
+            flex: 1;
+        }
+
+        .step-title {
+            font-weight: 500;
+            margin-bottom: var(--space-1);
+        }
+
+        .step-desc {
+            font-size: 0.8125rem;
+            color: var(--dark-400);
+        }
+
+        .activation-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-2);
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--warning-500);
+            padding: var(--space-3) var(--space-4);
+            border-radius: var(--radius-lg);
+            font-size: 0.875rem;
+            margin-bottom: var(--space-6);
+        }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h2>Hello <%= user ? user.firstName : 'there' %></h2>
-        <h1>Pay To Activate Account</h1>
-        <form id="form" class="form" >
-            <label for="email">Email:</label>
-            <input 
-                type="email" 
-                id="email" 
-                placeholder="Enter your email" 
-                required 
-                value="<%= user ? user.email : '' %>"
-                readonly
-            />
-            <label for="amount">Amount (KSH):</label>
-            <input type="number" name="amount" id="amount" value="189" readonly placeholder="Enter amount" required min="50" placeholder="50">
-            <button type="submit" class="submit">Pay Now</button>
-        </form>
-        <div id="error"></div>
-        <div id="status"></div>
+    <div class="game-container">
+        <!-- Header -->
+        <header class="game-header">
+            <div class="header-inner">
+                <a href="/" class="logo">
+                    <div class="logo-icon">&#9917;</div>
+                    <span>Spin Royale</span>
+                </a>
+                <div class="user-menu">
+                    <div class="user-balance">
+                        <span>&#128176;</span>
+                        <span class="balance-amount">KES <%= user.balance.toFixed(2) %></span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="game-main">
+            <div class="deposit-container container">
+                <!-- Deposit Form -->
+                <div id="deposit-view">
+                    <div class="deposit-header">
+                        <div class="deposit-icon">&#128179;</div>
+                        <h2>Add Funds</h2>
+                        <p class="text-muted mt-2">Deposit to your account and start winning</p>
+                        <% if (!user.isActivated) { %>
+                        <div class="activation-badge mt-4">
+                            &#9888; Minimum deposit of KES 189 required to activate account
+                        </div>
+                        <% } %>
+                    </div>
+
+                    <!-- Quick Amounts -->
+                    <div class="card mb-4">
+                        <div class="section-title">
+                            <span>&#127970;</span>
+                            Quick Amount
+                        </div>
+                        <div class="amount-selector">
+                            <div class="amount-option selected" onclick="selectAmount(this, 189)">
+                                <div class="amount-value">KES 189</div>
+                                <div class="amount-label">Popular</div>
+                            </div>
+                            <div class="amount-option" onclick="selectAmount(this, 500)">
+                                <div class="amount-value">KES 500</div>
+                                <div class="amount-label">Starter</div>
+                            </div>
+                            <div class="amount-option" onclick="selectAmount(this, 1000)">
+                                <div class="amount-value">KES 1000</div>
+                                <div class="amount-label">Pro</div>
+                            </div>
+                            <div class="amount-option" onclick="selectAmount(this, 2500)">
+                                <div class="amount-value">KES 2500</div>
+                                <div class="amount-label">Premium</div>
+                            </div>
+                            <div class="amount-option" onclick="selectAmount(this, 5000)">
+                                <div class="amount-value">KES 5000</div>
+                                <div class="amount-label">VIP</div>
+                            </div>
+                            <div class="amount-option" onclick="selectAmount(this, 10000)">
+                                <div class="amount-value">KES 10K</div>
+                                <div class="amount-label">High Roller</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Custom Amount -->
+                    <div class="custom-amount card mb-4">
+                        <div class="section-title">
+                            <span>&#128736;</span>
+                            Custom Amount
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <div class="input-wrapper d-flex items-center gap-2">
+                                <span style="color: var(--dark-500); min-width: 40px;">KES</span>
+                                <input
+                                    type="number"
+                                    id="custom-amount"
+                                    class="form-input"
+                                    placeholder="Enter amount"
+                                    min="50"
+                                    max="100000"
+                                    onchange="updateCustomAmount(this.value)"
+                                >
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Payment Method -->
+                    <div class="card mb-4">
+                        <div class="section-title">
+                            <span>&#128241;</span>
+                            Payment Method
+                        </div>
+                        <div class="payment-methods">
+                            <div class="payment-method selected" onclick="selectPaymentMethod(this)">
+                                <div class="payment-method-icon">&#128241;</div>
+                                <div class="payment-method-info">
+                                    <div class="payment-method-name">M-Pesa</div>
+                                    <div class="payment-method-desc">Pay with mobile money (STK Push)</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Phone Number -->
+                    <div class="card mb-6">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label class="form-label">Phone Number</label>
+                            <input
+                                type="tel"
+                                id="payment-phone"
+                                class="form-input"
+                                placeholder="0712 345 678"
+                                value="<%= user.phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3') %>"
+                                required
+                            >
+                            <p class="text-muted mt-2" style="font-size: 0.8125rem;">You will receive an M-Pesa prompt on this number</p>
+                        </div>
+                    </div>
+
+                    <!-- Confirm Button -->
+                    <button class="btn btn-primary btn-block btn-lg mb-4" onclick="initiateDeposit()">
+                        <span id="deposit-btn-text">Deposit KES <span id="selected-amount">189</span></span>
+                    </button>
+
+                    <p class="text-center text-muted" style="font-size: 0.75rem;">
+                        By depositing, you agree to our Terms of Service
+                    </p>
+                </div>
+
+                <!-- Processing View -->
+                <div id="processing-view" style="display: none;">
+                    <div class="deposit-header">
+                        <div class="spinner spinner-lg"></div>
+                    </div>
+
+                    <div class="processing-status">
+                        <h3 id="processing-title">Processing Payment</h3>
+                        <p class="text-muted" id="processing-subtitle">Please check your phone for the M-Pesa prompt</p>
+
+                        <div class="processing-steps">
+                            <div class="processing-step active" id="step-1">
+                                <div class="step-icon">1</div>
+                                <div class="step-text">
+                                    <div class="step-title">Initiating Payment</div>
+                                    <div class="step-desc">Connecting to M-Pesa...</div>
+                                </div>
+                            </div>
+                            <div class="processing-step" id="step-2">
+                                <div class="step-icon">2</div>
+                                <div class="step-text">
+                                    <div class="step-title">Enter M-Pesa PIN</div>
+                                    <div class="step-desc">Check your phone and enter your PIN</div>
+                                </div>
+                            </div>
+                            <div class="processing-step" id="step-3">
+                                <div class="step-icon">3</div>
+                                <div class="step-text">
+                                    <div class="step-title">Confirming Payment</div>
+                                    <div class="step-desc">Verifying transaction...</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-ghost mt-6" onclick="cancelDeposit()">
+                            Cancel
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Success View -->
+                <div id="success-view" style="display: none;">
+                    <div class="deposit-header">
+                        <div class="deposit-icon" style="background: linear-gradient(135deg, rgba(34, 197, 94, 0.2) 0%, rgba(34, 197, 94, 0.1) 100%); font-size: 3rem;">&#9989;</div>
+                        <h2 style="color: var(--success-500);">Payment Successful!</h2>
+                        <p class="text-muted mt-2">Your account has been credited</p>
+                    </div>
+
+                    <div class="card text-center mb-6">
+                        <div class="balance-label">Amount Deposited</div>
+                        <div class="balance-amount" style="font-size: 2rem;">KES <span id="success-amount">189</span></div>
+                    </div>
+
+                    <a href="/" class="btn btn-primary btn-block btn-lg">
+                        Start Playing
+                    </a>
+                </div>
+
+                <!-- Failed View -->
+                <div id="failed-view" style="display: none;">
+                    <div class="deposit-header">
+                        <div class="deposit-icon" style="background: linear-gradient(135deg, rgba(239, 68, 68, 0.2) 0%, rgba(239, 68, 68, 0.1) 100%); font-size: 3rem;">&#10060;</div>
+                        <h2 style="color: var(--error-500);">Payment Failed</h2>
+                        <p class="text-muted mt-2" id="failed-reason">Transaction was not completed</p>
+                    </div>
+
+                    <button class="btn btn-primary btn-block btn-lg" onclick="retryDeposit()">
+                        Try Again
+                    </button>
+                    <a href="/dashboard" class="btn btn-ghost btn-block mt-3">
+                        Back to Dashboard
+                    </a>
+                </div>
+            </div>
+        </main>
+
+        <!-- Mobile Navigation -->
+        <nav class="mobile-nav">
+            <a href="/" class="nav-item">
+                <span class="nav-icon">&#127922;</span>
+                <span>Play</span>
+            </a>
+            <a href="/deposit" class="nav-item active">
+                <span class="nav-icon">&#128179;</span>
+                <span>Deposit</span>
+            </a>
+            <a href="/withdraw" class="nav-item">
+                <span class="nav-icon">&#128176;</span>
+                <span>Withdraw</span>
+            </a>
+            <a href="/dashboard" class="nav-item">
+                <span class="nav-icon">&#128100;</span>
+                <span>Account</span>
+            </a>
+        </nav>
     </div>
-	<script>
-        document.getElementById('form').addEventListener('submit', async function (event) {
-            event.preventDefault();
-            const errorMessage = document.getElementById('error');
-            const email = document.getElementById('email').value;
-            const amount = document.getElementById('amount').value;
 
-            errorMessage.textContent = "";
+    <script>
+        let selectedAmount = 189;
+        let currentCheckoutId = null;
+        let pollingInterval = null;
 
-            const response = await fetch('/paystack/initialize', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email, amount }),
-            });
+        function selectAmount(el, amount) {
+            document.querySelectorAll('.amount-option').forEach(opt => opt.classList.remove('selected'));
+            el.classList.add('selected');
+            selectedAmount = amount;
+            document.getElementById('selected-amount').textContent = amount;
+            document.getElementById('custom-amount').value = '';
+        }
 
-            const result = await response.json();
-
-            if (result.authorization_url) {
-                window.open(result.authorization_url, "_blank")
-            } else {
-                return errorMessage.textContent = "Error initializing payment";
+        function updateCustomAmount(amount) {
+            if (amount >= 50) {
+                document.querySelectorAll('.amount-option').forEach(opt => opt.classList.remove('selected'));
+                selectedAmount = parseInt(amount);
+                document.getElementById('selected-amount').textContent = amount;
             }
-        });
-	</script>
+        }
+
+        function selectPaymentMethod(el) {
+            document.querySelectorAll('.payment-method').forEach(m => m.classList.remove('selected'));
+            el.classList.add('selected');
+        }
+
+        function showView(viewId) {
+            ['deposit-view', 'processing-view', 'success-view', 'failed-view'].forEach(id => {
+                document.getElementById(id).style.display = id === viewId ? 'block' : 'none';
+            });
+        }
+
+        function setStepActive(stepNum) {
+            for (let i = 1; i <= 3; i++) {
+                const step = document.getElementById('step-' + i);
+                step.classList.remove('active', 'completed');
+                if (i < stepNum) step.classList.add('completed');
+                if (i === stepNum) step.classList.add('active');
+            }
+        }
+
+        async function initiateDeposit() {
+            const phone = document.getElementById('payment-phone').value.replace(/\s/g, '');
+
+            if (phone.length !== 10 || !phone.startsWith('0')) {
+                alert('Please enter a valid Kenyan phone number (e.g., 0712345678)');
+                return;
+            }
+
+            if (selectedAmount < 50) {
+                alert('Minimum deposit is KES 50');
+                return;
+            }
+
+            // Convert phone to international format
+            const internationalPhone = '254' + phone.substring(1);
+
+            // Show processing view
+            showView('processing-view');
+            setStepActive(1);
+
+            try {
+                const response = await fetch('/api/payment/initiate', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        phone: internationalPhone,
+                        amount: selectedAmount,
+                        email: '<%= user.email %>'
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.checkoutId) {
+                    currentCheckoutId = data.checkoutId;
+                    setStepActive(2);
+
+                    // Update processing text
+                    document.getElementById('processing-title').textContent = 'Awaiting M-Pesa PIN';
+                    document.getElementById('processing-subtitle').textContent = 'Check your phone and enter your M-Pesa PIN to confirm';
+
+                    // Start polling
+                    startPolling(data.checkoutId);
+                } else {
+                    throw new Error(data.message || 'Failed to initiate payment');
+                }
+            } catch (err) {
+                showView('failed-view');
+                document.getElementById('failed-reason').textContent = err.message;
+            }
+        }
+
+        function startPolling(checkoutId) {
+            let attempts = 0;
+            const maxAttempts = 90; // 3 minutes
+
+            pollingInterval = setInterval(async () => {
+                attempts++;
+
+                if (attempts > maxAttempts) {
+                    clearInterval(pollingInterval);
+                    showView('failed-view');
+                    document.getElementById('failed-reason').textContent = 'Payment timed out. Please try again.';
+                    return;
+                }
+
+                try {
+                    const response = await fetch('/api/payment/status', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ checkoutId })
+                    });
+
+                    const data = await response.json();
+
+                    if (data.status === 'success') {
+                        clearInterval(pollingInterval);
+                        setStepActive(3);
+
+                        setTimeout(() => {
+                            showView('success-view');
+                            document.getElementById('success-amount').textContent = selectedAmount;
+                        }, 1000);
+                    } else if (data.status === 'failed' || data.status === 'cancelled') {
+                        clearInterval(pollingInterval);
+                        showView('failed-view');
+                        document.getElementById('failed-reason').textContent = data.message || 'Payment was cancelled or failed';
+                    }
+                } catch (err) {
+                    console.log('Polling error:', err);
+                }
+            }, 2000);
+        }
+
+        function cancelDeposit() {
+            if (pollingInterval) {
+                clearInterval(pollingInterval);
+            }
+            showView('deposit-view');
+        }
+
+        function retryDeposit() {
+            showView('deposit-view');
+        }
+    </script>
 </body>
 </html>

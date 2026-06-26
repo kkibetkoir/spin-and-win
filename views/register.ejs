@@ -1,74 +1,237 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<meta http-equiv="X-UA-Compatible" content="IE=edge">
-	<link rel="shortcut icon" href="logo.jpg" type="image/png">
-	<link rel="apple-touch-icon" href="logo.jpg">
-    <title>Register | Spin & Earn To Mpesa</title>
-    <link rel="stylesheet" href="auth.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="theme-color" content="#0d0d12">
+    <link rel="shortcut icon" href="/logo.jpg" type="image/png">
+    <link rel="apple-touch-icon" href="/logo.jpg">
+    <title>Create Account | Spin Royale</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/modern.css">
+    <style>
+        .password-toggle {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--dark-500);
+            cursor: pointer;
+            padding: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .password-toggle:hover { color: var(--dark-300); }
+        .input-wrapper { position: relative; }
+        .form-input.pad-right { padding-right: 44px; }
+        .name-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-3);
+        }
+        .terms {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-3);
+            margin: var(--space-4) 0;
+            font-size: 0.875rem;
+            color: var(--dark-400);
+        }
+        .terms input {
+            margin-top: 4px;
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary-500);
+        }
+        .terms a { color: var(--primary-500); }
+    </style>
 </head>
 <body>
-	<div class="form_wrapper">
-		<div class="form_container">
-		  <div class="title_container">
-			<h2>Get Started</h2>
-		  </div>
-		  <div class="row clearfix">
-			<div class="">
-			  <form id="form" class="form" action="/register" method="post">
-				<div class="input_field"> 
-                    <span><i aria-hidden="true" class="fa fa-envelope"></i></span>
-					<input type="email" name="email" placeholder="Email" aria-label="Email" required />
-				</div>
-				<div class="input_field"> 
-                    <span><i aria-hidden="true" class="fa fa-phone"></i></span>
-					<input type="tel" name="phone" placeholder="0700000000" aria-label="Phone Number" required minlength="10" maxlength="10"/>
-				</div>
-				<div class="input_field"> 
-                    <span><i aria-hidden="true" class="fa fa-lock"></i></span>
-					<input type="password" name="password" placeholder="Password" aria-label="Password" required />
-				</div>
-				<div class="input_field"> 
-                    <span><i aria-hidden="true" class="fa fa-lock"></i></span>
-					<input type="password" name="confirmPassword" placeholder="Re-type Password" aria-label="Confirm Password" required />
-				</div>
-				<div class="row clearfix">
-				  <div class="col_half">
-					<div class="input_field"> 
-                        <span><i aria-hidden="true" class="fa fa-user"></i></span>
-						<input type="text" name="firstName" placeholder="First Name" aria-label="First Name" required />
-					</div>
-				  </div>
-				  <div class="col_half">
-					<div class="input_field"> 
-                        <span><i aria-hidden="true" class="fa fa-user"></i></span>
-						<input type="text" name="lastName" placeholder="Last Name" aria-label="Last Name" />
-					</div>
-				  </div>
-				</div>
-				<div class="input_field checkbox_option">
-				  <input type="checkbox" id="cb1" required />
-				  <label for="cb1">I agree with terms and conditions</label>
-				</div>
-				<input class="button" type="submit" value="Register" />
-			  </form>
-			</div>
-		  </div>
-		</div>
-	  </div>
-	  <p class="credit">Already have an account? <a href="/login">Sign In</a></p>
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <div class="auth-logo">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/>
+                    </svg>
+                </div>
+                <h1 class="auth-title">Create Account</h1>
+                <p class="auth-subtitle">Join and start spinning to win</p>
+            </div>
 
-	<script>
-		document.getElementById('form').addEventListener('submit', function (event) {
-			const password = document.querySelector('input[name="password"]').value;
-			const confirmPassword = document.querySelector('input[name="confirmPassword"]').value;
-			if (password !== confirmPassword) {
-				event.preventDefault();
-				alert("Passwords do not match!");
-			}
-		});
-	</script>
+            <% if (message) { %>
+            <div class="alert alert-<%= message.type === 'danger' ? 'error' : message.type %>">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <line x1="12" y1="8" x2="12" y2="12"/>
+                    <line x1="12" y1="16" x2="12.01" y2="16"/>
+                </svg>
+                <span><%= message.message %></span>
+            </div>
+            <% } %>
+
+            <form action="/register" method="post" class="card" id="register-form">
+                <div class="form-group">
+                    <label class="form-label" for="email">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        class="form-input"
+                        placeholder="you@example.com"
+                        required
+                        autocomplete="email"
+                        autofocus
+                    />
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="phone">Phone Number (M-Pesa)</label>
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        class="form-input"
+                        placeholder="0712 345 678"
+                        required
+                        pattern="[0-9]{10}"
+                        title="Enter a valid 10-digit Kenyan phone number"
+                        autocomplete="tel"
+                    />
+                </div>
+
+                <div class="name-row">
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label class="form-label" for="firstName">First Name</label>
+                        <input
+                            type="text"
+                            id="firstName"
+                            name="firstName"
+                            class="form-input"
+                            placeholder="John"
+                            required
+                            autocomplete="given-name"
+                        />
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label class="form-label" for="lastName">Last Name</label>
+                        <input
+                            type="text"
+                            id="lastName"
+                            name="lastName"
+                            class="form-input"
+                            placeholder="Doe"
+                            autocomplete="family-name"
+                        />
+                    </div>
+                </div>
+
+                <div class="form-group mt-4">
+                    <label class="form-label" for="password">Password</label>
+                    <div class="input-wrapper">
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            class="form-input pad-right"
+                            placeholder="Min 6 characters"
+                            required
+                            minlength="6"
+                            autocomplete="new-password"
+                        />
+                        <button type="button" class="password-toggle" onclick="togglePassword('password')">
+                            <svg id="eye-password" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="confirmPassword">Confirm Password</label>
+                    <div class="input-wrapper">
+                        <input
+                            type="password"
+                            id="confirmPassword"
+                            name="confirmPassword"
+                            class="form-input pad-right"
+                            placeholder="Re-enter password"
+                            required
+                            autocomplete="new-password"
+                        />
+                        <button type="button" class="password-toggle" onclick="togglePassword('confirmPassword')">
+                            <svg id="eye-confirm" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div id="password-error" class="form-error"></div>
+                </div>
+
+                <div class="terms">
+                    <input type="checkbox" id="terms" name="terms" required>
+                    <label for="terms">
+                        I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block btn-lg">
+                    Create Account
+                </button>
+            </form>
+
+            <p class="auth-footer">
+                Already have an account? <a href="/login">Sign in</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function togglePassword(fieldId) {
+            const input = document.getElementById(fieldId);
+            const icon = document.getElementById('eye-' + (fieldId === 'password' ? 'password' : 'confirm'));
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.innerHTML = '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>';
+            } else {
+                input.type = 'password';
+                icon.innerHTML = '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>';
+            }
+        }
+
+        const form = document.getElementById('register-form');
+        const password = document.getElementById('password');
+        const confirmPassword = document.getElementById('confirmPassword');
+        const errorDiv = document.getElementById('password-error');
+
+        confirmPassword.addEventListener('input', function() {
+            if (this.value !== password.value) {
+                errorDiv.textContent = 'Passwords do not match';
+            } else {
+                errorDiv.textContent = '';
+            }
+        });
+
+        form.addEventListener('submit', function(e) {
+            if (password.value !== confirmPassword.value) {
+                e.preventDefault();
+                errorDiv.textContent = 'Passwords do not match';
+                confirmPassword.focus();
+                return;
+            }
+            const btn = this.querySelector('button[type="submit"]');
+            btn.innerHTML = '<div class="spinner"></div>';
+            btn.disabled = true;
+        });
+    </script>
 </body>
 </html>
