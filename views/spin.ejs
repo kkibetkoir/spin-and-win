@@ -170,8 +170,12 @@
                 </div>
 
                 <div class="form-group mt-4">
-                    <label class="form-label" for="payment-phone">Phone Number</label>
-                    <input type="tel" id="payment-phone" class="form-input" placeholder="0712 345 678" value="<%= user.phone %>" required>
+                    <label class="form-label" for="payment-phone">M-Pesa Number</label>
+                    <div class="input-prefix-wrapper">
+                        <span class="input-prefix">+254</span>
+                        <input type="tel" id="payment-phone" class="form-input with-prefix" placeholder="712 345 678" inputmode="numeric" maxlength="12" autocomplete="tel-national">
+                    </div>
+                    <input type="hidden" id="formatted-payment-phone" value="">
                 </div>
 
                 <button class="btn btn-primary btn-block btn-lg mt-4" onclick="initiatePayment()">
@@ -333,6 +337,72 @@
             document.getElementById('result-modal').classList.remove('active');
         }
 
+        // Phone number utilities
+        function normalizePhoneNumber(input) {
+            let digits = input.replace(/\D/g, '');
+            if (digits.startsWith('254')) {
+                digits = digits.substring(3);
+            }
+            if (digits.startsWith('0') && digits.length === 10) {
+                digits = digits.substring(1);
+            }
+            return digits;
+        }
+
+        function formatPhoneDisplay(digits) {
+            if (digits.length <= 3) return digits;
+            if (digits.length <= 6) return digits.slice(0, 3) + ' ' + digits.slice(3);
+            return digits.slice(0, 3) + ' ' + digits.slice(3, 6) + ' ' + digits.slice(6, 9);
+        }
+
+        function validateKenyanPhone(digits) {
+            return digits.length === 9 && /^[17]\d{8}$/.test(digits);
+        }
+
+        // Initialize payment phone input
+        const modalPhoneInput = document.getElementById('payment-phone');
+        const formattedModalPhone = document.getElementById('formatted-payment-phone');
+
+        <% if (user.phone) { %>
+        const modalUserPhoneDigits = normalizePhoneNumber('<%= user.phone %>');
+        if (validateKenyanPhone(modalUserPhoneDigits)) {
+            modalPhoneInput.value = formatPhoneDisplay(modalUserPhoneDigits);
+            formattedModalPhone.value = '254' + modalUserPhoneDigits;
+        }
+        <% } %>
+
+        modalPhoneInput.addEventListener('input', function(e) {
+            const digits = normalizePhoneNumber(this.value).slice(0, 9);
+            const formatted = formatPhoneDisplay(digits);
+            this.value = formatted;
+
+            if (validateKenyanPhone(digits)) {
+                formattedModalPhone.value = '254' + digits;
+                this.style.borderColor = 'var(--success-500)';
+            } else {
+                formattedModalPhone.value = '';
+                if (digits.length > 0) {
+                    this.style.borderColor = digits.length < 9 ? 'var(--dark-600)' : 'var(--error-500)';
+                } else {
+                    this.style.borderColor = 'var(--dark-600)';
+                }
+            }
+        });
+
+        modalPhoneInput.addEventListener('paste', function(e) {
+            e.preventDefault();
+            const text = (e.clipboardData || window.clipboardData).getData('text');
+            const digits = normalizePhoneNumber(text).slice(0, 9);
+            this.value = formatPhoneDisplay(digits);
+            this.dispatchEvent(new Event('input', { bubbles: true }));
+        });
+
+        modalPhoneInput.addEventListener('keypress', function(e) {
+            if (!/[\d\s\-\+]/.test(String.fromCharCode(e.which))) {
+                e.preventDefault();
+            }
+        });
+
         // Payment functions
         function openPaymentModal() {
             document.getElementById('payment-modal').classList.add('active');
@@ -350,12 +420,15 @@
         }
 
         async function initiatePayment() {
-            const phone = document.getElementById('payment-phone').value.replace(/\s/g, '');
+            const rawPhone = modalPhoneInput.value;
+            const digits = normalizePhoneNumber(rawPhone);
 
-            if (phone.length !== 10) {
-                alert('Please enter a valid phone number');
+            if (!validateKenyanPhone(digits)) {
+                alert('Please enter a valid Kenyan phone number (9 digits starting with 7 or 1)');
                 return;
             }
+
+            const phone = '254' + digits;
 
             // Show processing
             document.getElementById('payment-form').style.display = 'none';

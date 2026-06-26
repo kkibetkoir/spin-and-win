@@ -50,6 +50,27 @@
             accent-color: var(--primary-500);
         }
         .terms a { color: var(--primary-500); }
+        .phone-hint {
+            font-size: 0.75rem;
+            color: var(--dark-500);
+            margin-top: var(--space-1);
+        }
+        .input-prefix-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        .input-prefix {
+            position: absolute;
+            left: 12px;
+            color: var(--dark-400);
+            font-size: 0.875rem;
+            pointer-events: none;
+            font-weight: 500;
+        }
+        .form-input.with-prefix {
+            padding-left: 52px;
+        }
     </style>
 </head>
 <body>
@@ -77,7 +98,10 @@
             </div>
             <% } %>
 
-            <form action="/register" method="post" class="card" id="register-form">
+            <form action="/register" method="post" class="card" id="register-form" autocomplete="on">
+                <!-- Hidden field to help browsers distinguish this form -->
+                <input type="hidden" name="formType" value="register">
+
                 <div class="form-group">
                     <label class="form-label" for="email">Email Address</label>
                     <input
@@ -94,17 +118,22 @@
 
                 <div class="form-group">
                     <label class="form-label" for="phone">Phone Number (M-Pesa)</label>
-                    <input
-                        type="tel"
-                        id="phone"
-                        name="phone"
-                        class="form-input"
-                        placeholder="0712 345 678"
-                        required
-                        pattern="[0-9]{10}"
-                        title="Enter a valid 10-digit Kenyan phone number"
-                        autocomplete="tel"
-                    />
+                    <div class="input-prefix-wrapper">
+                        <span class="input-prefix">+254</span>
+                        <input
+                            type="tel"
+                            id="phone"
+                            name="phone"
+                            class="form-input with-prefix"
+                            placeholder="712 345 678"
+                            required
+                            autocomplete="tel-national"
+                            inputmode="numeric"
+                            maxlength="12"
+                        />
+                    </div>
+                    <p class="phone-hint">Enter your Safaricom number (we'll auto-format it)</p>
+                    <input type="hidden" id="formattedPhone" name="formattedPhone" value="">
                 </div>
 
                 <div class="name-row">
@@ -196,6 +225,118 @@
     </div>
 
     <script>
+        // Phone number formatting and validation
+        const phoneInput = document.getElementById('phone');
+        const formattedPhoneInput = document.getElementById('formattedPhone');
+
+        /**
+         * Normalize phone number to 10-digit format (without leading 0)
+         * Accepts formats:
+         * - 0712345678 -> 712345678
+         * - 712345678 -> 712345678
+         * - +254712345678 -> 712345678
+         * - 254712345678 -> 712345678
+         * - +254 712 345 678 -> 712345678
+         * - 0712-345-678 -> 712345678
+         */
+        function normalizePhoneNumber(input) {
+            // Remove all non-digits
+            let digits = input.replace(/\D/g, '');
+
+            // Handle different formats
+            if (digits.startsWith('254')) {
+                // +254 or 254 prefix - remove it
+                digits = digits.substring(3);
+            }
+
+            if (digits.startsWith('0') && digits.length === 10) {
+                // Format: 0712345678 - remove leading 0
+                digits = digits.substring(1);
+            }
+
+            return digits;
+        }
+
+        /**
+         * Format phone number for display (with spaces)
+         */
+        function formatPhoneDisplay(digits) {
+            // Should be 9 digits (Safaricom)
+            if (digits.length <= 3) return digits;
+            if (digits.length <= 6) return digits.slice(0, 3) + ' ' + digits.slice(3);
+            return digits.slice(0, 3) + ' ' + digits.slice(3, 6) + ' ' + digits.slice(6, 9);
+        }
+
+        /**
+         * Validate Kenyan phone number
+         */
+        function validateKenyanPhone(digits) {
+            // Must be 9 digits starting with 7 (Safaricom) or 1 (Airtel/Telkom)
+            // Common prefixes: 70, 71, 72, 73, 74, 75, 76, 79 (Safaricom)
+            return digits.length === 9 && /^[17]\d{8}$/.test(digits);
+        }
+
+        // Handle input with real-time formatting
+        phoneInput.addEventListener('input', function(e) {
+            // Get cursor position
+            const cursorPos = e.target.selectionStart;
+
+            // Normalize input
+            const rawValue = this.value;
+            const digits = normalizePhoneNumber(rawValue);
+
+            // Only keep up to 9 digits
+            const trimmedDigits = digits.slice(0, 9);
+
+            // Update formatted hidden field (full number with 254 prefix)
+            if (validateKenyanPhone(trimmedDigits)) {
+                formattedPhoneInput.value = '254' + trimmedDigits;
+            } else {
+                formattedPhoneInput.value = '';
+            }
+
+            // Format for display
+            const formatted = formatPhoneDisplay(trimmedDigits);
+
+            // Update input value
+            this.value = formatted;
+
+            // Show validation state
+            if (trimmedDigits.length > 0) {
+                if (validateKenyanPhone(trimmedDigits)) {
+                    this.style.borderColor = 'var(--success-500)';
+                } else if (trimmedDigits.length < 9) {
+                    this.style.borderColor = 'var(--dark-600)';
+                } else {
+                    this.style.borderColor = 'var(--error-500)';
+                }
+            } else {
+                this.style.borderColor = 'var(--dark-600)';
+            }
+        });
+
+        // Handle paste events
+        phoneInput.addEventListener('paste', function(e) {
+            e.preventDefault();
+            const pastedText = (e.clipboardData || window.clipboardData).getData('text');
+            const digits = normalizePhoneNumber(pastedText).slice(0, 9);
+            this.value = formatPhoneDisplay(digits);
+
+            // Trigger input event to validate
+            const event = new Event('input', { bubbles: true });
+            this.dispatchEvent(event);
+        });
+
+        // Only allow numbers and formatting characters
+        phoneInput.addEventListener('keypress', function(e) {
+            const char = String.fromCharCode(e.which);
+            // Allow numbers, spaces, +, and -
+            if (!/[\d\s\-\+]/.test(char)) {
+                e.preventDefault();
+            }
+        });
+
+        // Toggle password visibility
         function togglePassword(fieldId) {
             const input = document.getElementById(fieldId);
             const icon = document.getElementById('eye-' + (fieldId === 'password' ? 'password' : 'confirm'));
@@ -222,12 +363,32 @@
         });
 
         form.addEventListener('submit', function(e) {
+            // Validate phone number
+            const rawPhone = phoneInput.value;
+            const digits = normalizePhoneNumber(rawPhone);
+
+            if (!validateKenyanPhone(digits)) {
+                e.preventDefault();
+                alert('Please enter a valid Kenyan phone number (9 digits starting with 7 or 1)');
+                phoneInput.focus();
+                return;
+            }
+
+            // Update hidden field with formatted phone
+            formattedPhoneInput.value = '254' + digits;
+
+            // Also update the main phone field to submit the 10-digit format (with leading 0)
+            // This ensures compatibility with backend which expects 10 digits
+            phoneInput.value = '0' + digits;
+
+            // Validate password match
             if (password.value !== confirmPassword.value) {
                 e.preventDefault();
                 errorDiv.textContent = 'Passwords do not match';
                 confirmPassword.focus();
                 return;
             }
+
             const btn = this.querySelector('button[type="submit"]');
             btn.innerHTML = '<div class="spinner"></div>';
             btn.disabled = true;

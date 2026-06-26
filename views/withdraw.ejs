@@ -85,6 +85,22 @@
             color: var(--dark-500);
             margin-top: var(--space-4);
         }
+        .input-prefix-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        .input-prefix {
+            position: absolute;
+            left: 12px;
+            color: var(--dark-400);
+            font-size: 0.875rem;
+            pointer-events: none;
+            font-weight: 500;
+        }
+        .form-input.with-prefix {
+            padding-left: 52px;
+        }
     </style>
 </head>
 <body>
@@ -152,14 +168,20 @@
                     <div class="card mb-6">
                         <div class="form-group" style="margin-bottom: 0;">
                             <label class="form-label">M-Pesa Number</label>
-                            <input
-                                type="tel"
-                                id="withdraw-phone"
-                                class="form-input"
-                                placeholder="0712 345 678"
-                                value="<%= user.phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3') %>"
-                                required
-                            >
+                            <div class="input-prefix-wrapper">
+                                <span class="input-prefix">+254</span>
+                                <input
+                                    type="tel"
+                                    id="withdraw-phone"
+                                    class="form-input with-prefix"
+                                    placeholder="712 345 678"
+                                    required
+                                    inputmode="numeric"
+                                    maxlength="12"
+                                    autocomplete="tel-national"
+                                >
+                            </div>
+                            <input type="hidden" id="formatted-withdraw-phone" value="">
                         </div>
                     </div>
 
@@ -238,6 +260,74 @@
     </div>
 
     <script>
+        // Phone number utilities
+        function normalizePhoneNumber(input) {
+            let digits = input.replace(/\D/g, '');
+            if (digits.startsWith('254')) {
+                digits = digits.substring(3);
+            }
+            if (digits.startsWith('0') && digits.length === 10) {
+                digits = digits.substring(1);
+            }
+            return digits;
+        }
+
+        function formatPhoneDisplay(digits) {
+            if (digits.length <= 3) return digits;
+            if (digits.length <= 6) return digits.slice(0, 3) + ' ' + digits.slice(3);
+            return digits.slice(0, 3) + ' ' + digits.slice(3, 6) + ' ' + digits.slice(6, 9);
+        }
+
+        function validateKenyanPhone(digits) {
+            return digits.length === 9 && /^[17]\d{8}$/.test(digits);
+        }
+
+        // Initialize phone input
+        const withdrawPhoneInput = document.getElementById('withdraw-phone');
+        const formattedWithdrawPhone = document.getElementById('formatted-withdraw-phone');
+
+        // Pre-fill with user's phone if available
+        <% if (user.phone) { %>
+        const userPhoneDigits = normalizePhoneNumber('<%= user.phone %>');
+        if (validateKenyanPhone(userPhoneDigits)) {
+            withdrawPhoneInput.value = formatPhoneDisplay(userPhoneDigits);
+            formattedWithdrawPhone.value = '254' + userPhoneDigits;
+        }
+        <% } %>
+
+        // Phone input handler
+        withdrawPhoneInput.addEventListener('input', function(e) {
+            const digits = normalizePhoneNumber(this.value).slice(0, 9);
+            const formatted = formatPhoneDisplay(digits);
+            this.value = formatted;
+
+            if (validateKenyanPhone(digits)) {
+                formattedWithdrawPhone.value = '254' + digits;
+                this.style.borderColor = 'var(--success-500)';
+            } else {
+                formattedWithdrawPhone.value = '';
+                if (digits.length > 0) {
+                    this.style.borderColor = digits.length < 9 ? 'var(--dark-600)' : 'var(--error-500)';
+                } else {
+                    this.style.borderColor = 'var(--dark-600)';
+                }
+            }
+        });
+
+        withdrawPhoneInput.addEventListener('paste', function(e) {
+            e.preventDefault();
+            const text = (e.clipboardData || window.clipboardData).getData('text');
+            const digits = normalizePhoneNumber(text).slice(0, 9);
+            this.value = formatPhoneDisplay(digits);
+            this.dispatchEvent(new Event('input', { bubbles: true }));
+        });
+
+        withdrawPhoneInput.addEventListener('keypress', function(e) {
+            if (!/[\d\s\-\+]/.test(String.fromCharCode(e.which))) {
+                e.preventDefault();
+            }
+        });
+
         const currentBalance = <%= user.balance %>;
 
         function setAmount(amount) {
@@ -259,7 +349,8 @@
 
         async function initiateWithdrawal() {
             const amount = parseInt(document.getElementById('withdraw-amount').value);
-            let phone = document.getElementById('withdraw-phone').value.replace(/\s/g, '');
+            const rawPhone = withdrawPhoneInput.value;
+            const digits = normalizePhoneNumber(rawPhone);
 
             if (!amount || amount < 100) {
                 alert('Minimum withdrawal amount is KES 100');
@@ -271,12 +362,12 @@
                 return;
             }
 
-            if (phone.length !== 10 || !phone.startsWith('0')) {
-                alert('Please enter a valid phone number');
+            if (!validateKenyanPhone(digits)) {
+                alert('Please enter a valid Kenyan phone number (9 digits starting with 7 or 1)');
                 return;
             }
 
-            phone = '254' + phone.substring(1);
+            const phone = '254' + digits;
 
             showView('processing-view');
 

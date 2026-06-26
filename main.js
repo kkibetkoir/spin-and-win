@@ -154,10 +154,39 @@ app.get('/logout', (req, res) => {
 // AUTH API
 // =====================
 
+// Normalize phone number to 10-digit format (0XXXXXXXXX)
+function normalizePhoneNumber(phone) {
+    // Remove all non-digits
+    let digits = phone.replace(/\D/g, '');
+
+    // Handle international format (+254XXXXXXXXX or 254XXXXXXXXX)
+    if (digits.startsWith('254')) {
+        digits = '0' + digits.substring(3);
+    }
+
+    // If already 10 digits starting with 0, return as is
+    if (digits.startsWith('0') && digits.length === 10) {
+        return digits;
+    }
+
+    // If 9 digits (without leading 0), add the 0
+    if (digits.length === 9 && !digits.startsWith('0')) {
+        return '0' + digits;
+    }
+
+    return digits;
+}
+
 // Register
 app.post('/register', async (req, res) => {
     try {
         const { email, phone, firstName, lastName, password } = req.body;
+
+        // Validate phone number
+        const normalizedPhone = normalizePhoneNumber(phone);
+        if (normalizedPhone.length !== 10 || !normalizedPhone.startsWith('0')) {
+            return res.render('register', { message: { type: 'error', message: 'Please enter a valid Kenyan phone number' } });
+        }
 
         // Check existing user
         const { data: existing } = await supabase
@@ -179,7 +208,7 @@ app.post('/register', async (req, res) => {
             .from('users')
             .insert({
                 email: email.toLowerCase().trim(),
-                phone: phone.replace(/\s/g, ''),
+                phone: normalizedPhone,
                 first_name: firstName.trim(),
                 last_name: lastName?.trim() || null,
                 password_hash: passwordHash,
