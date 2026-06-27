@@ -11,11 +11,22 @@ dotenv.config();
 
 const app = express();
 
-// Supabase client
+// Supabase client with service role (bypasses RLS)
 const supabase = createClient(
     process.env.SUPABASE_URL,
-    process.env.SUPABASE_SERVICE_ROLE_KEY
+    process.env.SUPABASE_SERVICE_ROLE_KEY,
+    {
+        auth: {
+            autoRefreshToken: false,
+            persistSession: false
+        }
+    }
 );
+
+// Verify service role key is set
+if (!process.env.SUPABASE_SERVICE_ROLE_KEY) {
+    console.error('ERROR: SUPABASE_SERVICE_ROLE_KEY is not set!');
+}
 
 // Payment API base URL (Rise Payment API)
 const PAYMENT_API_BASE = 'https://powerful-flexibility-production-989e.up.railway.app';
