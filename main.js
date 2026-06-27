@@ -34,14 +34,20 @@ const PAYMENT_API_BASE = 'https://powerful-flexibility-production-989e.up.railwa
 // Middleware
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+// Trust proxy for secure cookies behind reverse proxy
+app.set('trust proxy', 1);
+
 app.use(session({
     secret: process.env.SESSION_SECRET || 'spin-royale-secret-2024',
     resave: false,
-    saveUninitialized: true,
+    saveUninitialized: false,
     cookie: {
         secure: process.env.NODE_ENV === 'production',
+        sameSite: 'lax',
+        httpOnly: true,
         maxAge: 12 * 60 * 60 * 1000 // 12 hours
-    }
+    },
+    name: 'spinroyale.sid' // Custom session cookie name
 }));
 
 // Static files
@@ -250,8 +256,12 @@ app.post('/register', async (req, res) => {
             accessToken
         };
 
-        req.session.message = { type: 'success', message: 'Account created successfully!' };
-        res.redirect('/dashboard');
+        // Save session before redirecting
+        req.session.save((err) => {
+            if (err) console.error('Session save error:', err);
+            req.session.message = { type: 'success', message: 'Account created successfully!' };
+            res.redirect('/dashboard');
+        });
     } catch (err) {
         console.error('Registration error:', err);
         res.render('register', { message: { type: 'error', message: 'Registration failed. Please try again.' } });
@@ -299,8 +309,12 @@ app.post('/login', async (req, res) => {
             accessToken
         };
 
-        req.session.message = { type: 'success', message: 'Welcome back!' };
-        res.redirect('/');
+        // Save session before redirecting
+        req.session.save((err) => {
+            if (err) console.error('Session save error:', err);
+            req.session.message = { type: 'success', message: 'Welcome back!' };
+            res.redirect('/');
+        });
     } catch (err) {
         console.error('Login error:', err);
         res.render('login', { message: { type: 'error', message: 'Login failed. Please try again.' } });
