@@ -580,6 +580,6 @@ a:hover { color: var(--primary-400); }
   }
 
   .card {
-    padding: var(--space-5);
+    padding: var(--space-4);
   }
 }
