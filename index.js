@@ -612,7 +612,7 @@ app.get('/api/user', async (req, res) => {
     } catch (err) {
         res.status(500).json({ error: 'Failed to fetch user' });
     }
-});
+}); 
 
 // Get Transactions
 app.get('/api/transactions', async (req, res) => {
