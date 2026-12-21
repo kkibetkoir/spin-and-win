@@ -2,10 +2,9 @@
   "name": "spin-royale",
   "version": "2.0.0",
   "main": "index.js",
+  "private": true,
   "scripts": {
-    "start": "node index",
-    "build": "echo 'Build complete'",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node index.js"
   },
   "keywords": ["spin", "roulette", "casino", "mpesa", "kenya"],
   "author": "",
