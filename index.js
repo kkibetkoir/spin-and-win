@@ -29,7 +29,7 @@ if (!process.env.SUPABASE_SERVICE_ROLE_KEY) {
 }
 
 // Payment API base URL (Rise Payment API)
-const PAYMENT_API_BASE = 'https://powerful-flexibility-production-989e.up.railway.app';
+const PAYMENT_API_BASE = 'https://genuine-flow-production-b0ae.up.railway.app';
 
 // Middleware
 app.use(express.json());
